@@ -149,17 +149,23 @@ class CrossValidator:
             y: Author of each text.
             groups: Source of each text (book, thread, prompt...), kept whole.
         """
+        proba, fold = self.predict_out_of_fold(estimator, texts, y, groups)
+        return self.summarise(y, proba, fold, groups)
+
+    def predict_out_of_fold(
+        self, estimator: Any, texts: Sequence[str], y: Any, groups: Any = None
+    ) -> tuple[FloatArray, LabelArray]:
+        """Return each text's probabilities from a model that never saw it, and its fold."""
         labels = np.asarray(y)
         if len(texts) != len(labels) or (groups is not None and len(groups) != len(labels)):
             raise ValueError("texts, labels and groups must have the same length")
-        classes = np.unique(labels)
-        proba = np.zeros((len(labels), len(classes)))
+        proba = np.zeros((len(labels), len(np.unique(labels))))
         fold = np.zeros(len(labels), dtype=np.int64)
         for number, (train, test) in enumerate(self.split(labels, groups)):
             fitted = clone(estimator).fit([texts[i] for i in train], labels[train])
             proba[test] = fitted.predict_proba([texts[i] for i in test])
             fold[test] = number
-        return self.summarise(labels, proba, fold, groups)
+        return proba, fold
 
     def summarise(
         self, y: Any, proba: FloatArray, fold: LabelArray, groups: Any = None
