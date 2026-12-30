@@ -171,7 +171,7 @@ def plot_fingerprint(
 
     angles = np.linspace(0, 2 * np.pi, len(features), endpoint=False)
     closed = np.append(angles, angles[0])
-    figure = Figure(figsize=(6.5, 6), layout="constrained")
+    figure = Figure(figsize=(8, 6), layout="constrained")
     axes: Any = figure.add_subplot(projection="polar")
     axes.plot(np.linspace(0, 2 * np.pi, 100), np.zeros(100), color=SECONDARY, linewidth=1)
     for author, mean, colour, line, marker in zip(
@@ -191,6 +191,12 @@ def plot_fingerprint(
     rings = np.linspace(-limit, limit, 5)
     axes.set_yticks(rings, [f"{ring:+.1f}" if ring else "mean" for ring in rings])
     axes.set_xticks(angles, features)
+    # Side labels grow away from the circle; centred ones would cover the points.
+    for angle, label in zip(angles, axes.get_xticklabels(), strict=True):
+        side = np.cos(angle)
+        label.set_horizontalalignment(
+            "center" if abs(side) < 0.1 else "left" if side > 0 else "right"
+        )
     axes.set_rlabel_position(180 / len(features))
     axes.tick_params(colors=SECONDARY, labelsize=9)
     axes.grid(color=GRID)
