@@ -1,0 +1,156 @@
+{
+  "benchmark": "hc3_detection",
+  "seed": 0,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "seconds": 592.4,
+  "corpus": {
+    "name": "HC3 (English)",
+    "generator": "ChatGPT",
+    "domains": [
+      "finance",
+      "medicine",
+      "wiki_csai"
+    ],
+    "min_words": 100
+  },
+  "target_false_positive_rate": 0.01,
+  "rows": [
+    {
+      "texts": "raw",
+      "left_out": "finance",
+      "same_domains": true,
+      "train_texts": 1310,
+      "human_texts": 281,
+      "ai_texts": 281,
+      "roc_auc": 0.996339965299325,
+      "human_texts_flagged": 0.017793594306049824,
+      "ai_texts_flagged": 0.9466192170818505
+    },
+    {
+      "texts": "raw",
+      "left_out": "finance",
+      "same_domains": false,
+      "train_texts": 1310,
+      "human_texts": 700,
+      "ai_texts": 700,
+      "roc_auc": 0.9522081632653062,
+      "human_texts_flagged": 0.02142857142857143,
+      "ai_texts_flagged": 0.5885714285714285
+    },
+    {
+      "texts": "raw",
+      "left_out": "medicine",
+      "same_domains": true,
+      "train_texts": 1824,
+      "human_texts": 391,
+      "ai_texts": 391,
+      "roc_auc": 0.9951073056821973,
+      "human_texts_flagged": 0.0025575447570332483,
+      "ai_texts_flagged": 0.8900255754475703
+    },
+    {
+      "texts": "raw",
+      "left_out": "medicine",
+      "same_domains": false,
+      "train_texts": 1824,
+      "human_texts": 333,
+      "ai_texts": 333,
+      "roc_auc": 0.9964919874829785,
+      "human_texts_flagged": 0.012012012012012012,
+      "ai_texts_flagged": 0.924924924924925
+    },
+    {
+      "texts": "raw",
+      "left_out": "wiki_csai",
+      "same_domains": true,
+      "train_texts": 1446,
+      "human_texts": 310,
+      "ai_texts": 310,
+      "roc_auc": 0.9981581685744016,
+      "human_texts_flagged": 0.00967741935483871,
+      "ai_texts_flagged": 0.9806451612903225
+    },
+    {
+      "texts": "raw",
+      "left_out": "wiki_csai",
+      "same_domains": false,
+      "train_texts": 1446,
+      "human_texts": 603,
+      "ai_texts": 603,
+      "roc_auc": 0.9297102106933546,
+      "human_texts_flagged": 0.11608623548922056,
+      "ai_texts_flagged": 0.8424543946932007
+    },
+    {
+      "texts": "repaired and cut",
+      "left_out": "finance",
+      "same_domains": true,
+      "train_texts": 1310,
+      "human_texts": 281,
+      "ai_texts": 281,
+      "roc_auc": 0.9495827053862034,
+      "human_texts_flagged": 0.014234875444839857,
+      "ai_texts_flagged": 0.5195729537366548
+    },
+    {
+      "texts": "repaired and cut",
+      "left_out": "finance",
+      "same_domains": false,
+      "train_texts": 1310,
+      "human_texts": 700,
+      "ai_texts": 700,
+      "roc_auc": 0.908595918367347,
+      "human_texts_flagged": 0.012857142857142857,
+      "ai_texts_flagged": 0.34
+    },
+    {
+      "texts": "repaired and cut",
+      "left_out": "medicine",
+      "same_domains": true,
+      "train_texts": 1824,
+      "human_texts": 391,
+      "ai_texts": 391,
+      "roc_auc": 0.9579149796246754,
+      "human_texts_flagged": 0.0076726342710997444,
+      "ai_texts_flagged": 0.5677749360613811
+    },
+    {
+      "texts": "repaired and cut",
+      "left_out": "medicine",
+      "same_domains": false,
+      "train_texts": 1824,
+      "human_texts": 333,
+      "ai_texts": 333,
+      "roc_auc": 0.9327074822570317,
+      "human_texts_flagged": 0.02702702702702703,
+      "ai_texts_flagged": 0.3033033033033033
+    },
+    {
+      "texts": "repaired and cut",
+      "left_out": "wiki_csai",
+      "same_domains": true,
+      "train_texts": 1446,
+      "human_texts": 310,
+      "ai_texts": 310,
+      "roc_auc": 0.9878980228928199,
+      "human_texts_flagged": 0.00967741935483871,
+      "ai_texts_flagged": 0.7193548387096774
+    },
+    {
+      "texts": "repaired and cut",
+      "left_out": "wiki_csai",
+      "same_domains": false,
+      "train_texts": 1446,
+      "human_texts": 603,
+      "ai_texts": 603,
+      "roc_auc": 0.8033712036830772,
+      "human_texts_flagged": 0.06633499170812604,
+      "ai_texts_flagged": 0.37645107794361526
+    }
+  ]
+}
