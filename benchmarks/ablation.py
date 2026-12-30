@@ -4,8 +4,9 @@ import time
 import warnings
 from dataclasses import asdict
 
-from _common import DATA, FEATURE_SETS, SEED, save
+from _common import DATA, FEATURE_SETS, SEED, WORKERS, save
 from gutenberg import CHUNKS_PER_NOVEL, sample
+from joblib import parallel_config
 
 from stylometry.data.datasets import load_gutenberg, load_reuters_c50
 from stylometry.data.preprocessor import chunk_corpus
@@ -51,4 +52,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with parallel_config(n_jobs=WORKERS):
+        main()

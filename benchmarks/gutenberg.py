@@ -6,7 +6,8 @@ from dataclasses import asdict
 from typing import Any
 
 import numpy as np
-from _common import DATA, FEATURE_SETS, SEED, save
+from _common import DATA, FEATURE_SETS, SEED, WORKERS, save
+from joblib import parallel_config
 
 from stylometry.data.datasets import load_gutenberg
 from stylometry.data.loaders import Corpus
@@ -68,4 +69,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with parallel_config(n_jobs=WORKERS):
+        main()

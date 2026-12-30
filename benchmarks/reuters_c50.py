@@ -2,7 +2,8 @@
 
 import time
 
-from _common import DATA, FEATURE_SETS, SEED, save, summary
+from _common import DATA, FEATURE_SETS, SEED, WORKERS, save, summary
+from joblib import parallel_config
 
 from stylometry.data.datasets import load_reuters_c50
 from stylometry.models import create_model
@@ -72,4 +73,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with parallel_config(n_jobs=WORKERS):
+        main()

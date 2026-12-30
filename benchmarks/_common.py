@@ -19,6 +19,9 @@ SEED = 0
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "benchmarks" / "results"
 DATA = ROOT / "data" / "external"
+# Processes for the independent fits inside scikit-learn. Seeds are fixed, so
+# the number changes the duration and nothing else.
+WORKERS = 3
 
 FEATURE_SETS: Mapping[str, Callable[[], FeaturePipeline]] = {
     "mfw-150": lambda: FeaturePipeline([MostFrequentWordExtractor(150)]),
