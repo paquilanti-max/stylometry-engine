@@ -1,0 +1,218 @@
+{
+  "benchmark": "reuters_c50",
+  "seed": 0,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "seconds": 2581.7,
+  "corpus": {
+    "name": "Reuters C50, official split",
+    "authors": 50,
+    "train_texts": 2500,
+    "test_texts": 2500,
+    "test_texts_also_in_training": 1
+  },
+  "rows": [
+    {
+      "features": "mfw-150",
+      "n_features": 150,
+      "model": "delta",
+      "accuracy": {
+        "estimate": 0.372,
+        "low": 0.3524,
+        "high": 0.39041000000000003,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.36184021445134973,
+      "top_k_accuracy": {
+        "1": 0.372,
+        "3": 0.6084
+      },
+      "accuracy_without_duplicates": 0.37174869947979194,
+      "seconds": 1.8
+    },
+    {
+      "features": "mfw-500",
+      "n_features": 500,
+      "model": "delta",
+      "accuracy": {
+        "estimate": 0.414,
+        "low": 0.3948,
+        "high": 0.4336,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.43361296425472695,
+      "top_k_accuracy": {
+        "1": 0.414,
+        "3": 0.6824
+      },
+      "accuracy_without_duplicates": 0.4141656662665066,
+      "seconds": 2.4
+    },
+    {
+      "features": "mfw-500",
+      "n_features": 500,
+      "model": "eder-delta",
+      "accuracy": {
+        "estimate": 0.4376,
+        "low": 0.4184,
+        "high": 0.4576,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.43924773913072174,
+      "top_k_accuracy": {
+        "1": 0.4376,
+        "3": 0.6912
+      },
+      "accuracy_without_duplicates": 0.4377751100440176,
+      "seconds": 2.2
+    },
+    {
+      "features": "mfw-500",
+      "n_features": 500,
+      "model": "cosine-delta",
+      "accuracy": {
+        "estimate": 0.578,
+        "low": 0.558,
+        "high": 0.59761,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5666162556692504,
+      "top_k_accuracy": {
+        "1": 0.578,
+        "3": 0.8208
+      },
+      "accuracy_without_duplicates": 0.5778311324529812,
+      "seconds": 1.5
+    },
+    {
+      "features": "mfw-500",
+      "n_features": 500,
+      "model": "svm",
+      "accuracy": {
+        "estimate": 0.532,
+        "low": 0.512,
+        "high": 0.55,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5310410101065757,
+      "top_k_accuracy": {
+        "1": 0.532,
+        "3": 0.71
+      },
+      "accuracy_without_duplicates": 0.531812725090036,
+      "seconds": 264.1
+    },
+    {
+      "features": "standard",
+      "n_features": 953,
+      "model": "cosine-delta",
+      "accuracy": {
+        "estimate": 0.5616,
+        "low": 0.54159,
+        "high": 0.5796,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5546304526214187,
+      "top_k_accuracy": {
+        "1": 0.5616,
+        "3": 0.784
+      },
+      "accuracy_without_duplicates": 0.5614245698279312,
+      "seconds": 1.7
+    },
+    {
+      "features": "standard",
+      "n_features": 953,
+      "model": "svm",
+      "accuracy": {
+        "estimate": 0.5996,
+        "low": 0.57999,
+        "high": 0.618,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5965730871385668,
+      "top_k_accuracy": {
+        "1": 0.5996,
+        "3": 0.7492
+      },
+      "accuracy_without_duplicates": 0.5994397759103641,
+      "seconds": 1073.0
+    },
+    {
+      "features": "standard",
+      "n_features": 953,
+      "model": "svm-rbf",
+      "accuracy": {
+        "estimate": 0.5988,
+        "low": 0.5784,
+        "high": 0.6184099999999999,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5848864162219507,
+      "top_k_accuracy": {
+        "1": 0.5988,
+        "3": 0.8268
+      },
+      "accuracy_without_duplicates": 0.5986394557823129,
+      "seconds": 30.2
+    },
+    {
+      "features": "standard",
+      "n_features": 953,
+      "model": "random-forest",
+      "accuracy": {
+        "estimate": 0.5792,
+        "low": 0.5591900000000001,
+        "high": 0.5972,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5672837002891581,
+      "top_k_accuracy": {
+        "1": 0.5792,
+        "3": 0.7888
+      },
+      "accuracy_without_duplicates": 0.579031612645058,
+      "seconds": 57.9
+    },
+    {
+      "features": "standard",
+      "n_features": 953,
+      "model": "xgboost",
+      "accuracy": {
+        "estimate": 0.5824,
+        "low": 0.5624,
+        "high": 0.6,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.5748231354717948,
+      "top_k_accuracy": {
+        "1": 0.5824,
+        "3": 0.8012
+      },
+      "accuracy_without_duplicates": 0.5822328931572629,
+      "seconds": 178.1
+    },
+    {
+      "features": "standard",
+      "n_features": 953,
+      "model": "voting",
+      "accuracy": {
+        "estimate": 0.642,
+        "low": 0.62319,
+        "high": 0.6592,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.6384840833406018,
+      "top_k_accuracy": {
+        "1": 0.642,
+        "3": 0.8252
+      },
+      "accuracy_without_duplicates": 0.6418567426970788,
+      "seconds": 893.6
+    }
+  ]
+}

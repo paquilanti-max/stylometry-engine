@@ -1,0 +1,53 @@
+{
+  "benchmark": "verification",
+  "seed": 0,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "seconds": 163.0,
+  "corpus": {
+    "name": "Reuters C50, training half",
+    "reference_authors": 25,
+    "questioned_authors": 25,
+    "pairs": 2000,
+    "same_author_share": 0.5
+  },
+  "rows": [
+    {
+      "features": "mfw-150",
+      "roc_auc": 0.7447550000000001,
+      "tpr_at_1pct_fpr": 0.114,
+      "brier": 0.2044561645046353,
+      "ece": 0.0221742753465688,
+      "equal_error_rate": 0.328,
+      "c_at_1": 0.650218,
+      "share_answered": 0.651,
+      "accuracy_when_answered": 0.7403993855606759
+    },
+    {
+      "features": "mfw-500",
+      "roc_auc": 0.785436,
+      "tpr_at_1pct_fpr": 0.176,
+      "brier": 0.19157853097808625,
+      "ece": 0.05169638361743868,
+      "equal_error_rate": 0.29000000000000004,
+      "c_at_1": 0.69909525,
+      "share_answered": 0.6945,
+      "accuracy_when_answered": 0.7710583153347732
+    },
+    {
+      "features": "standard",
+      "roc_auc": 0.802057,
+      "tpr_at_1pct_fpr": 0.221,
+      "brier": 0.18266380842338217,
+      "ece": 0.04482773371299212,
+      "equal_error_rate": 0.276,
+      "c_at_1": 0.7232645,
+      "share_answered": 0.7015,
+      "accuracy_when_answered": 0.7940128296507484
+    }
+  ]
+}

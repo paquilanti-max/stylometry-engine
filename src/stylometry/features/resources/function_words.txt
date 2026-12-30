@@ -1,0 +1,31 @@
+# English closed-class words, written for this project from the grammatical
+# categories below. Forms that are mostly content words ("like", "well") are out.
+# --- articles, determiners, quantifiers
+a an the this that these those each every either neither some any no all both half
+few fewer less least little many more most much several enough such other another same own
+# --- personal, possessive and reflexive pronouns
+i me my mine myself we us our ours ourselves you your yours yourself yourselves
+he him his himself she her hers herself it its itself they them their theirs themselves
+# --- indefinite and interrogative pronouns
+one none nobody nothing nowhere somebody someone something somewhere anybody anyone
+anything anywhere everybody everyone everything everywhere who whom whose which what
+whoever whatever whichever
+# --- prepositions
+about above across after against along amid among amongst around at before behind below
+beneath beside besides between beyond by despite down during except for from in inside into
+near of off on onto out outside over past per since through throughout till to toward towards
+under underneath until up upon via with within without
+# --- conjunctions and subordinators
+and but or nor so yet if unless because although though while whilst whereas whether than as
+when whenever where wherever why how once lest
+# --- auxiliaries
+am is are was were be been being have has had having do does did doing done
+can could may might must shall should will would ought cannot
+# --- negation and grammatical adverbs
+not never ever also too very quite rather just only even still already again almost always often
+sometimes here there then now thus hence therefore however else perhaps instead
+# --- contractions
+i'm i've i'd i'll you're you've you'd you'll he's he'd he'll she's she'd she'll it's it'd it'll
+we're we've we'd we'll they're they've they'd they'll that's there's here's what's who's let's
+isn't aren't wasn't weren't haven't hasn't hadn't don't doesn't didn't can't couldn't mustn't
+shan't shouldn't won't wouldn't ain't

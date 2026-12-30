@@ -1,0 +1,322 @@
+{
+  "benchmark": "gutenberg",
+  "seed": 0,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "seconds": 170.7,
+  "corpus": {
+    "name": "Project Gutenberg novels",
+    "authors": 3,
+    "novels": 9
+  },
+  "rows": [
+    {
+      "words": 100,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.6694444444444444,
+        "low": 0.5499305555555557,
+        "high": 0.8000694444444444,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.6631586804000597,
+      "fold_accuracies": [
+        0.7083333333333334,
+        0.6833333333333333,
+        0.6166666666666667
+      ]
+    },
+    {
+      "words": 100,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.7333333333333333,
+        "low": 0.6833333333333333,
+        "high": 0.7777777777777778,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.7290309070372362,
+      "fold_accuracies": [
+        0.675,
+        0.7666666666666667,
+        0.7583333333333333
+      ]
+    },
+    {
+      "words": 100,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.6722222222222223,
+        "low": 0.5804861111111113,
+        "high": 0.775,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.6698068665756182,
+      "fold_accuracies": [
+        0.7166666666666667,
+        0.7083333333333334,
+        0.5916666666666667
+      ]
+    },
+    {
+      "words": 100,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.7361111111111112,
+        "low": 0.6916666666666667,
+        "high": 0.7805555555555556,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.7379309279430499,
+      "fold_accuracies": [
+        0.7083333333333334,
+        0.7916666666666666,
+        0.7083333333333334
+      ]
+    },
+    {
+      "words": 250,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.7666666666666667,
+        "low": 0.6361111111111111,
+        "high": 0.9000694444444444,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.7632557389299853,
+      "fold_accuracies": [
+        0.85,
+        0.775,
+        0.675
+      ]
+    },
+    {
+      "words": 250,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.8138888888888889,
+        "low": 0.7722222222222223,
+        "high": 0.8527777777777777,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.8119589096700627,
+      "fold_accuracies": [
+        0.7916666666666666,
+        0.7916666666666666,
+        0.8583333333333333
+      ]
+    },
+    {
+      "words": 250,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.8333333333333334,
+        "low": 0.7472222222222222,
+        "high": 0.9222916666666666,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.8317578029736482,
+      "fold_accuracies": [
+        0.9083333333333333,
+        0.825,
+        0.7666666666666667
+      ]
+    },
+    {
+      "words": 250,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.9305555555555556,
+        "low": 0.9,
+        "high": 0.9555555555555556,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.9304110017190186,
+      "fold_accuracies": [
+        0.9166666666666666,
+        0.925,
+        0.95
+      ]
+    },
+    {
+      "words": 500,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.7638888888888888,
+        "low": 0.6083333333333333,
+        "high": 0.9166666666666666,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.7582683982683983,
+      "fold_accuracies": [
+        0.775,
+        0.8416666666666667,
+        0.675
+      ]
+    },
+    {
+      "words": 500,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.8916666666666667,
+        "low": 0.8583333333333333,
+        "high": 0.925,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.8905262012297981,
+      "fold_accuracies": [
+        0.8916666666666667,
+        0.8583333333333333,
+        0.925
+      ]
+    },
+    {
+      "words": 500,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.8444444444444444,
+        "low": 0.7527777777777778,
+        "high": 0.9389583333333332,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.8429178334450301,
+      "fold_accuracies": [
+        0.8583333333333333,
+        0.9166666666666666,
+        0.7583333333333333
+      ]
+    },
+    {
+      "words": 500,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.9666666666666667,
+        "low": 0.9472222222222222,
+        "high": 0.9833333333333333,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.9667320352990615,
+      "fold_accuracies": [
+        0.9416666666666667,
+        0.9666666666666667,
+        0.9916666666666667
+      ]
+    },
+    {
+      "words": 1000,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.8722222222222222,
+        "low": 0.7833333333333333,
+        "high": 0.9638888888888889,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.8703014077543613,
+      "fold_accuracies": [
+        0.8833333333333333,
+        0.9,
+        0.8333333333333334
+      ]
+    },
+    {
+      "words": 1000,
+      "texts": 360,
+      "features": "mfw-150",
+      "model": "cosine-delta",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 0.95,
+        "low": 0.9277083333333335,
+        "high": 0.9722222222222222,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.9497133652411395,
+      "fold_accuracies": [
+        0.9666666666666667,
+        0.9166666666666666,
+        0.9666666666666667
+      ]
+    },
+    {
+      "words": 1000,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": true,
+      "accuracy": {
+        "estimate": 0.9361111111111111,
+        "low": 0.8804861111111112,
+        "high": 0.9861111111111112,
+        "confidence": 0.95
+      },
+      "macro_f1": 0.9357397137763251,
+      "fold_accuracies": [
+        0.9583333333333334,
+        0.9583333333333334,
+        0.8916666666666667
+      ]
+    },
+    {
+      "words": 1000,
+      "texts": 360,
+      "features": "standard",
+      "model": "svm",
+      "novels_kept_whole": false,
+      "accuracy": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "confidence": 0.95
+      },
+      "macro_f1": 1.0,
+      "fold_accuracies": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

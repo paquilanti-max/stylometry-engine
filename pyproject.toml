@@ -23,8 +23,9 @@ dependencies = [
 [project.optional-dependencies]
 pos = ["spacy>=3.7"]
 boost = ["xgboost>=2.0"]
-deep = ["torch>=2.2", "transformers>=4.40"]
+deep = ["torch>=2.2", "transformers>=4.40", "sentencepiece>=0.2"]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10"]
+notebooks = ["nbclient>=0.10", "ipykernel>=6"]
 all = ["stylometry-engine[pos,boost,deep]"]
 
 [project.scripts]

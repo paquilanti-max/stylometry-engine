@@ -1,0 +1,62 @@
+# Words and phrases that weaken a claim, one per line. Written for this project.
+apparently
+arguably
+approximately
+roughly
+seemingly
+presumably
+possibly
+probably
+perhaps
+maybe
+supposedly
+allegedly
+generally
+typically
+usually
+largely
+mostly
+mainly
+partly
+partially
+somewhat
+relatively
+fairly
+likely
+unlikely
+potentially
+conceivably
+might
+may
+could
+seem
+seems
+seemed
+appear
+appears
+appeared
+suggest
+suggests
+suggested
+tend
+tends
+tended
+to some extent
+to a certain extent
+to some degree
+in general
+in some cases
+in some ways
+in most cases
+as a rule
+more or less
+in principle
+it is possible
+i think
+i believe
+i suppose
+i guess
+i imagine
+in my opinion
+in my view
+as far as i know

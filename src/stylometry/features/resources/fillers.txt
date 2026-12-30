@@ -1,0 +1,44 @@
+# Conversational fillers and empty intensifiers, one per line. Written for this project.
+# "like" and "well" are left out: usually verbs, prepositions or adverbs.
+actually
+basically
+literally
+honestly
+frankly
+obviously
+simply
+really
+totally
+absolutely
+definitely
+certainly
+seriously
+anyway
+anyways
+anyhow
+you know
+i mean
+you see
+kind of
+sort of
+a bit
+a lot
+or something
+or whatever
+and so on
+and stuff
+at the end of the day
+to be honest
+to be fair
+in fact
+of course
+as a matter of fact
+needless to say
+okay
+ok
+yeah
+um
+uh
+er
+erm
+hmm
