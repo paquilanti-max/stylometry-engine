@@ -51,13 +51,13 @@ def reuters_table() -> str:
     """Accuracy of each configuration, best first."""
     rows = sorted(read("reuters_c50")["rows"], key=lambda r: -r["accuracy"]["estimate"])
     return table(
-        ["Model", "Features", "Accuracy (95% interval)", "Top 5", "Without repeats", "Seconds"],
+        ["Model", "Features", "Accuracy (95% interval)", "Top 3", "Without repeats", "Seconds"],
         [
             [
                 f"`{r['model']}`",
                 f"{r['features']} ({r['n_features']})",
                 with_interval(r["accuracy"]),
-                percent(r["top_k_accuracy"]["5"]),
+                percent(r["top_k_accuracy"]["3"]),
                 percent(r["accuracy_without_duplicates"]),
                 f"{r['seconds']:.0f}",
             ]

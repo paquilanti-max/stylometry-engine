@@ -47,7 +47,7 @@ def save(name: str, payload: Mapping[str, Any], started: float) -> None:
 
 
 def summary(truth: Sequence[str], proba: Any, classes: Any) -> dict[str, Any]:
-    """Return accuracy with its interval, macro F1 and top-5 accuracy."""
+    """Return accuracy with its interval, macro F1 and top-k accuracies."""
     labels = np.asarray(truth)
     names = np.asarray(classes)
     scores = classification_scores(labels, proba, names)
