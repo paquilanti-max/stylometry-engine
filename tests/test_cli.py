@@ -19,7 +19,7 @@ from click.testing import CliRunner
 
 import stylometry
 from stylometry import features as features_package
-from stylometry.cli import _groups, main
+from stylometry.cli import _groups, _load_corpus, main
 from stylometry.features.base import FeatureExtractor
 from stylometry.features.lexical import LexicalExtractor
 
@@ -191,6 +191,17 @@ def test_debug_keeps_the_traceback(question):
         main, ["--debug", "attribute", str(question), "--model", str(question)]
     )
     assert isinstance(result.exception, ValueError)
+
+
+@pytest.mark.parametrize(
+    ("name", "loader"),
+    [("a.csv", "load_csv"), ("a.json", "load_json"), ("a.JSONL", "load_json")],
+)
+def test_the_extension_chooses_the_loader(monkeypatch, name, loader):
+    from stylometry.data import loaders
+
+    monkeypatch.setattr(loaders, loader, lambda path: loader, raising=False)
+    assert _load_corpus(Path(name)) == loader
 
 
 def test_sources_are_groups_only_when_shared():

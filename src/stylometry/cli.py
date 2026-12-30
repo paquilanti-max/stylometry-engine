@@ -64,7 +64,7 @@ def _corpus_option(command: Callable[..., Any]) -> Callable[..., Any]:
         "--corpus",
         required=True,
         type=click.Path(exists=True, path_type=Path),
-        help="A folder with one subfolder per author, a .csv file or a .json file.",
+        help="A folder with one subfolder per author, a .csv, .json or .jsonl file.",
     )(command)
 
 
@@ -410,9 +410,9 @@ def _load_corpus(path: Path) -> "Corpus":
         return loaders.load_directory(path)
     if path.suffix.lower() == ".csv":
         return loaders.load_csv(path)
-    if path.suffix.lower() == ".json":
+    if path.suffix.lower() in {".json", ".jsonl", ".ndjson"}:
         return loaders.load_json(path)
-    raise ValueError(f"{path} is neither a folder, a .csv file nor a .json file")
+    raise ValueError(f"{path} is neither a folder, a .csv file nor a .json or .jsonl file")
 
 
 def _known(sources: Sequence[Any] | None) -> Sequence[Any] | None:
