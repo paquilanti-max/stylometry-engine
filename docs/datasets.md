@@ -2,6 +2,7 @@
 
 Only the small sample is in the repository. The rest is downloaded on first use to `data/external/`,
 which git ignores, and checked against a SHA-256 recorded in the code. Nothing is downloaded on import.
+If the connection drops, call the loader again: finished files are kept.
 
 | Loader | Content | Licence |
 |---|---|---|

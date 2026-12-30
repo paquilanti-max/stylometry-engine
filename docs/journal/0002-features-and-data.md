@@ -32,9 +32,11 @@ thirty excerpts; word lists of our own.
   All novels are now brought to one convention. We noticed only by looking at raw texts.
 - *HC3 has a giveaway.* Human answers in `reddit_eli5` have spaces before punctuation; ChatGPT's do not.
   Any detector shines on it. The subset is not loaded unless asked for.
-- *Connections reset.* The HC3 download failed at random with error 10054. curl failed as well, and only
-  over IPv6, so the fault was in the network and not in our code. Downloads now retry up to six times.
-  The module had been committed before its network test passed; the commit was corrected before pushing.
+- *Connections reset, and still do.* The HC3 download fails at random with error 10054 on the
+  development machine. curl fails as well, over IPv6 only (8 successes out of 12, against 12 out of 12
+  over IPv4), so the fault is in the network and not in our code. Six retries per file help without
+  curing it: after three clean runs we thought it was solved, then three of the next seven runs of the
+  network test failed. Files already downloaded are kept, so calling the loader again resumes.
 - *"It's" was a rare word.* The common-word list leaves out forms in `'s`, so the first version of
   `rare_word_ratio` counted "it's" and "she's" as rare vocabulary. A test about function words showed it.
   That test first had an arbitrary threshold (95 % of them among the 3,000 most common words; we got
