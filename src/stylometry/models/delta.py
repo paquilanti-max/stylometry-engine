@@ -21,7 +21,8 @@ class BurrowsDelta(StyleModel):
     * ``cosine``: one minus the cosine of the two vectors, the "Würzburg"
       Delta (Smith & Aldridge, 2011; Evert et al., 2017);
     * ``eder``: Burrows' Delta where the word of frequency rank ``i`` weighs
-      ``(n - i + 1) / n`` (Eder's Delta, as in the R package *stylo*).
+      ``(n - i + 1) / n`` (Eder's Delta). The R package *stylo* computes
+      ``(n - i + 2) / n`` and does not divide by ``n``, so distances differ.
 
     Expects relative word frequencies, typically ``MostFrequentWordExtractor``.
 

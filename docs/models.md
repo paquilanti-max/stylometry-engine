@@ -27,8 +27,11 @@ difference of z-scores, `cosine` the cosine distance, and `eder` weights frequen
 
 **Reference.** Burrows (2002), *'Delta': a measure of stylistic difference and a guide to likely
 authorship*. Evert et al. (2017), *Understanding and explaining Delta measures for authorship
-attribution*, on why the cosine variant tends to do better. Eder's variant is described with the
-`stylo` package: Eder, Rybicki and Kestemont (2016), *Stylometry with R*.
+attribution*, on why the cosine variant tends to do better. Smith and Aldridge (2011),
+*Improving authorship attribution: optimizing Burrows' Delta method*, introduced the cosine variant.
+Eder's variant comes from the `stylo` package (Eder, Rybicki and Kestemont, 2016, *Stylometry with
+R*). Its code weights rank `i` by `(n - i + 2) / n` and ours by `(n - i + 1) / n`: rankings are close,
+distances are not interchangeable.
 
 **Assumes** that features are relative frequencies of common words (`mfw`). `eder` ranks them by
 their mean over the training texts, which makes no sense for other kinds of features.
