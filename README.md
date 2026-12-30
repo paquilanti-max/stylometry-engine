@@ -93,8 +93,8 @@ Optional extras: `boost` (XGBoost), `pos` (spaCy), `deep` (PyTorch and Transform
 
 ## Contribute
 
-Take a task from the [roadmap](ROADMAP.md). [AGENTS.md](AGENTS.md) holds the rules, for people and coding
-agents alike.
+Help is welcome. The [roadmap](ROADMAP.md) lists what is left to do, and [CONTRIBUTING.md](CONTRIBUTING.md)
+explains how to get started.
 
 ```
 pip install -e ".[dev,boost]"
