@@ -91,6 +91,9 @@ class SVMModel(StyleModel):
             return LinearSVC(
                 C=self.C,
                 class_weight=self.class_weight,
+                # "auto" picks the primal solver as soon as texts outnumber
+                # features. It was about 20 times slower on Reuters C50.
+                dual=True,
                 max_iter=20_000,
                 random_state=self.random_state,
             )
