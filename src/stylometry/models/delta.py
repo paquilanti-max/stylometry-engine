@@ -1,5 +1,6 @@
 """Burrows' Delta and two of its descendants."""
 
+import warnings
 from typing import Any, Literal, Self
 
 import numpy as np
@@ -49,7 +50,11 @@ class BurrowsDelta(StyleModel):
         # A word whose frequency never varies carries no information: drop it.
         self.active_ = self.scale_ > 1e-12
         if not self.active_.any():
-            raise ValueError("every feature is constant over the training texts")
+            # Reachable in an ablation, where a group may be constant on its own.
+            warnings.warn(
+                "every feature is constant over the training texts: all authors are equally likely",
+                stacklevel=2,
+            )
         self.weights_ = self._feature_weights()
         z = self._z_scores(matrix)
         self.centroids_: FloatArray = np.stack([z[labels == c].mean(axis=0) for c in self.classes_])
@@ -66,7 +71,7 @@ class BurrowsDelta(StyleModel):
             )
             return cosine
         gaps = np.abs(z[:, None, :] - self.centroids_[None, :, :])
-        result: FloatArray = (gaps * self.weights_).sum(axis=2) / self.active_.sum()
+        result: FloatArray = (gaps * self.weights_).sum(axis=2) / max(self.active_.sum(), 1)
         return result
 
     def predict_proba(self, X: Any) -> FloatArray:
@@ -86,7 +91,7 @@ class BurrowsDelta(StyleModel):
             closeness = products / np.where(norms > 0, norms, 1.0)[:, :, None]
         else:
             gaps = np.abs(z[:, None, :] - self.centroids_[None, :, :])
-            closeness = -gaps * self.weights_ / self.active_.sum()
+            closeness = -gaps * self.weights_ / max(self.active_.sum(), 1)
         result: FloatArray = closeness - closeness.mean(axis=1, keepdims=True)
         return result
 
@@ -100,5 +105,5 @@ class BurrowsDelta(StyleModel):
         if self.variant == "eder":
             order = np.argsort(-np.where(self.active_, self.mean_, -np.inf), kind="stable")
             n = int(self.active_.sum())
-            weights[order[:n]] = (n - np.arange(n)) / n
+            weights[order[:n]] = (n - np.arange(n)) / max(n, 1)
         return weights

@@ -61,9 +61,14 @@ def test_rejects_bad_settings_and_data():
         BurrowsDelta("nope").fit(X, Y)
     with pytest.raises(ValueError, match="temperature"):
         BurrowsDelta(temperature=0).fit(X, Y)
-    with pytest.raises(ValueError, match="constant"):
-        BurrowsDelta().fit(np.ones((4, 2)), Y)
     with pytest.raises(ValueError, match="2 classes"):
         BurrowsDelta().fit(X, ["ann"] * 4)
     with pytest.raises(ValueError, match="expected 2 features"):
         BurrowsDelta().fit(X, Y).distances([[1.0]])
+
+
+@pytest.mark.parametrize("variant", ["burrows", "cosine", "eder"])
+def test_constant_training_texts_warn_and_favour_nobody(variant):
+    with pytest.warns(UserWarning, match="constant"):
+        model = BurrowsDelta(variant).fit(np.ones((4, 2)), Y)
+    np.testing.assert_allclose(model.predict_proba([[0.0, 3.0]]), [[0.5, 0.5]])
