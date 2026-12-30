@@ -1,0 +1,57 @@
+# Explicit connectives between sentences, one per line. Written for this project.
+# Plain conjunctions (and, but, so) are left out: they are function words.
+however
+moreover
+furthermore
+additionally
+therefore
+thus
+hence
+consequently
+accordingly
+nevertheless
+nonetheless
+meanwhile
+similarly
+likewise
+conversely
+alternatively
+instead
+otherwise
+besides
+subsequently
+finally
+lastly
+firstly
+secondly
+thirdly
+ultimately
+overall
+notably
+importantly
+specifically
+in addition
+in conclusion
+in summary
+to summarize
+to sum up
+in short
+in contrast
+by contrast
+in other words
+in particular
+for example
+for instance
+as a result
+as such
+on the other hand
+on the one hand
+on the contrary
+at the same time
+after all
+even so
+that said
+first of all
+above all
+in turn
+to begin with
