@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stylometry-engine"
+version = "0.1.0"
+description = "Authorship attribution, authorship verification and AI-text detection from interpretable stylistic features."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["stylometry", "nlp", "authorship-attribution", "ai-text-detection", "machine-learning"]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+pos = ["spacy>=3.7"]
+boost = ["xgboost>=2.0"]
+deep = ["torch>=2.2", "transformers>=4.40"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10"]
+all = ["stylometry-engine[pos,boost,deep]"]
+
+[project.scripts]
+stylometry = "stylometry.cli:main"
+
+[project.urls]
+Repository = "https://github.com/paquilanti-max/stylometry-engine"
+Issues = "https://github.com/paquilanti-max/stylometry-engine/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stylometry = ["py.typed", "**/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers --import-mode=importlib"
+markers = [
+    "slow: takes more than a few seconds",
+    "network: downloads a public dataset",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "D", "RUF", "SIM", "PT", "NPY"]
+# N803/N806: X is the conventional name for a design matrix.
+ignore = ["N803", "N806", "D105", "D107", "RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"notebooks/**" = ["D", "E402"]
+
+[tool.mypy]
+files = ["src"]
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "spacy.*", "xgboost.*", "transformers.*", "torch.*", "joblib.*", "pandas.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+disallow_any_unimported = false
