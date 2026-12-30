@@ -1,8 +1,7 @@
 # Roadmap
 
-Written so that a person or a coding agent can take the first unchecked task and finish it without
-asking. The working rules are in [AGENTS.md](AGENTS.md); the design is in
-[docs/architecture.md](docs/architecture.md).
+Where the project is heading. Pick any open task; section 1 is a good place to start. How to contribute is in
+[CONTRIBUTING.md](CONTRIBUTING.md), and the design is in [docs/architecture.md](docs/architecture.md).
 
 A task is done when its acceptance criteria hold, the checks pass, its box is ticked and the
 [journal](docs/journal/README.md) has an entry. Bad results count: write them down.
@@ -88,7 +87,7 @@ first, and never script a download it forbids.
   readability formulas move to one module per language. Others are refused, not guessed.
 - [ ] **6.2 HTTP service** with FastAPI, in an optional extra: `attribute`, `verify`, `detect`,
   size limits, no text kept, and the warning about accusations in the answer itself.
-- [ ] **6.3 PyPI release** through trusted publishing, from a tag. *Needs the owner's account.*
-- [ ] **6.4 Documentation site** on GitHub Pages. *Needs the owner's agreement.*
+- [ ] **6.3 PyPI release** through trusted publishing, from a tag. *For a maintainer.*
+- [ ] **6.4 Documentation site** on GitHub Pages. *For a maintainer.*
 - [ ] **6.5 Speed.** Profile extraction on 10,000 texts, then remove the first bottleneck. Results
   stay identical.
