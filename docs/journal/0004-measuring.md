@@ -28,6 +28,9 @@ writers, on Reuters C50, nine novels and HC3.
 - **A map was nearly put at the top of the README** with a caption saying it separates three novelists. It
   does not: Austen and Dickens overlap. It stayed in the notebook that discusses it.
 
+**What surprised us.** On news, 603 character n-grams do as well alone as all 953 columns together. Most of the carefully written feature groups explain
+answers; they do not improve them.
+
 **Checked at last.** CI ran what the development machine blocks: mypy on the whole package, and the spaCy tests on Linux.
 
 **Left open.** The transformer has still never been trained. The rest is in the [roadmap](../../ROADMAP.md).
