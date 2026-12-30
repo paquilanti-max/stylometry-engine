@@ -7,7 +7,7 @@ also differ by marker and line style, for greyscale printing.
 """
 
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 from matplotlib.axes import Axes
@@ -27,7 +27,7 @@ SEQUENTIAL = LinearSegmentedColormap.from_list(
 )
 
 
-def tidy(axes: Axes, grid: str | None = None) -> None:
+def tidy(axes: Axes, grid: Literal["x", "y"] | None = None) -> None:
     """Keep only the axes and grid lines that help reading."""
     axes.spines[["top", "right"]].set_visible(False)
     axes.spines[["left", "bottom"]].set_color(MUTED)

@@ -81,7 +81,13 @@ def plot_projection(
         for name, colour, marker in zip(names, SERIES, MARKERS, strict=False):
             chosen = points[labels == name]
             axes.scatter(
-                *chosen.T, s=50, color=colour, marker=marker, edgecolors="white", label=name
+                chosen[:, 0],
+                chosen[:, 1],
+                s=50,
+                color=colour,
+                marker=marker,
+                edgecolors="white",
+                label=name,
             )
         axes.set_xlabel(x_label)
         axes.set_ylabel(y_label)
@@ -96,8 +102,15 @@ def plot_projection(
     grid = figure.subplots(n_rows, n_columns, sharex=True, sharey=True, squeeze=False).ravel()
     for axes, name in zip(grid, names, strict=False):
         mine = labels == name
-        axes.scatter(*points[~mine].T, s=14, color=MUTED, linewidths=0)
-        axes.scatter(*points[mine].T, s=36, color=SERIES[0], edgecolors="white", linewidths=0.8)
+        axes.scatter(points[~mine, 0], points[~mine, 1], s=14, color=MUTED, linewidths=0)
+        axes.scatter(
+            points[mine, 0],
+            points[mine, 1],
+            s=36,
+            color=SERIES[0],
+            edgecolors="white",
+            linewidths=0.8,
+        )
         axes.set_title(name, color=INK, loc="left", fontsize=10)
         tidy(axes)
     for axes in grid[len(names) :]:

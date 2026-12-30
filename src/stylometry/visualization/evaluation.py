@@ -29,7 +29,7 @@ def plot_confusion_matrix(confusion: Sequence[Sequence[int]], authors: Sequence[
     axes = figure.subplots()
     image = axes.imshow(shares, cmap=SEQUENTIAL, vmin=0, vmax=1)
     if n <= 25:  # Beyond this, numbers no longer fit their cell.
-        for row, column in np.argwhere(counts > 0):
+        for row, column in np.argwhere(counts > 0).tolist():
             colour = "white" if shares[row, column] > 0.6 else INK
             axes.text(column, row, str(counts[row, column]), ha="center", va="center", color=colour)
     rotation = 45 if max(len(str(author)) for author in authors) > 3 else 0

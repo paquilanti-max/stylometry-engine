@@ -34,9 +34,10 @@ def usable_folds(y: LabelArray, requested: int) -> int:
             trained on and held out.
     """
     labels, counts = np.unique(y, return_counts=True)
-    if counts.min() < 2:
+    smallest = int(counts.min())
+    if smallest < 2:
         raise ValueError(f"class '{labels[counts.argmin()]}' needs at least 2 training texts")
-    return int(min(requested, counts.min()))
+    return min(requested, smallest)
 
 
 def softmax(scores: FloatArray) -> FloatArray:
