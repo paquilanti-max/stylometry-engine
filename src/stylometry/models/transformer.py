@@ -1,11 +1,15 @@
 """Fine-tuned transformer classifier over raw text (optional extra ``deep``)."""
 
+import copy
+import logging
 from typing import Any, ClassVar, Literal, Self
 
 import numpy as np
 
 from stylometry._types import FloatArray, LabelArray
 from stylometry.models.base import StyleModel
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def average_chunks(probabilities: FloatArray, owners: LabelArray, n_texts: int) -> FloatArray:
@@ -34,7 +38,9 @@ def _import_deep_stack() -> tuple[Any, Any]:
         import transformers
     except ImportError as error:
         raise ImportError(
-            "TransformerModel needs PyTorch and Transformers: pip install 'stylometry-engine[deep]'"
+            "TransformerModel needs PyTorch and Transformers: "
+            "pip install 'stylometry-engine[deep]' "
+            f"(original error: {error})"
         ) from error
     return torch, transformers
 
@@ -50,17 +56,22 @@ class TransformerModel(StyleModel):
     Fitting downloads ``model_name`` from the Hugging Face hub unless it is a
     local folder or already cached.
 
+    A fitted model is pickled with its weights on the CPU, so a model trained
+    on a GPU can be loaded without one. Its device is chosen again at the first
+    prediction; set ``device`` before it to force one.
+
     Args:
         model_name: Hub name or local folder of the pretrained encoder.
         max_length: Window size in tokens, special tokens included.
-        stride: Tokens shared by two consecutive windows.
+        stride: Tokens shared by two consecutive windows, which must leave room for new ones.
         epochs: Passes over the training windows.
         batch_size: Windows per step.
         learning_rate: Peak AdamW learning rate.
         weight_decay: AdamW weight decay.
         warmup_ratio: Share of the steps used to ramp the learning rate up.
         max_grad_norm: Gradient clipping threshold.
-        device: PyTorch device; ``None`` picks CUDA, then MPS, then the CPU.
+        device: PyTorch device; ``None`` picks CUDA, then XPU (Intel), then MPS, then
+            the CPU.
         random_state: Seed of the new classification head and of the batches.
     """
 
@@ -111,20 +122,30 @@ class TransformerModel(StyleModel):
 
         self.classes_: LabelArray = classes
         self.device_ = self.device or self._best_device(torch)
-        torch.manual_seed(self.random_state)
         self.tokenizer_ = transformers.AutoTokenizer.from_pretrained(self.model_name)
+        chunks, owners = self._chunks(texts)
+        # Initialisation and dropout only draw from the global generators: seed
+        # them, then give the caller's back.
+        with torch.random.fork_rng(**self._forked_devices()):
+            torch.manual_seed(self.random_state)
+            self._load_network(transformers, len(classes))
+            self._train(torch, transformers, chunks, owners, encoded)
+        return self
+
+    def _load_network(self, transformers: Any, n_classes: int) -> None:
         # .float(): recent releases load the checkpoint's own dtype, and half
         # precision weights make plain AdamW unstable.
         self.network_ = (
             transformers.AutoModelForSequenceClassification.from_pretrained(
-                self.model_name, num_labels=len(classes)
+                self.model_name, num_labels=n_classes
             )
             .float()
             .to(self.device_)
         )
-        chunks, owners = self._chunks(texts)
-        self._train(torch, transformers, chunks, owners, encoded)
-        return self
+
+    def _forked_devices(self) -> dict[str, Any]:
+        kind = str(self.device_).split(":")[0]
+        return {"device_type": kind} if kind in ("cuda", "xpu") else {"devices": []}
 
     def predict_proba(self, X: Any) -> FloatArray:
         """Return window probabilities averaged per text."""
@@ -132,6 +153,8 @@ class TransformerModel(StyleModel):
         if not hasattr(self, "network_"):
             raise RuntimeError("fit the model before predicting")
         torch, _ = _import_deep_stack()
+        self.device_ = self.device or self._best_device(torch)
+        self.network_.to(self.device_)
         chunks, owners = self._chunks(texts)
         self.network_.eval()
         outputs = []
@@ -139,8 +162,16 @@ class TransformerModel(StyleModel):
             for start in range(0, len(chunks), self.batch_size):
                 batch = self._collate(chunks[start : start + self.batch_size])
                 logits = self.network_(**batch).logits
-                outputs.append(torch.softmax(logits.double().cpu(), dim=-1).numpy())
+                # Leave the GPU first: several have no float64.
+                outputs.append(torch.softmax(logits.cpu().double(), dim=-1).numpy())
         return average_chunks(np.concatenate(outputs), owners, len(texts))
+
+    def __getstate__(self) -> dict[str, Any]:
+        state: dict[str, Any] = super().__getstate__()
+        if "network_" in state:
+            state = {key: value for key, value in state.items() if key != "device_"}
+            state["network_"] = copy.deepcopy(state["network_"]).to("cpu")
+        return state
 
     def _train(
         self, torch: Any, transformers: Any, chunks: list[list[int]], owners: Any, encoded: Any
@@ -160,7 +191,7 @@ class TransformerModel(StyleModel):
         order = np.random.default_rng(self.random_state)
         self.loss_history_: list[float] = []
         self.network_.train()
-        for _ in range(self.epochs):
+        for epoch in range(self.epochs):
             shuffled = order.permutation(len(chunks))
             total = 0.0
             for start in range(0, len(chunks), self.batch_size):
@@ -176,9 +207,18 @@ class TransformerModel(StyleModel):
                 optimizer.step()
                 scheduler.step()
                 total += loss.item() * len(picked)
+                done = epoch * len(chunks) + start + len(picked)
+                if (start // self.batch_size) % 50 == 0:
+                    _LOGGER.info("%d of %d windows seen", done, self.epochs * len(chunks))
             self.loss_history_.append(total / len(chunks))
 
     def _chunks(self, texts: list[str]) -> tuple[list[list[int]], LabelArray]:
+        room = self.max_length - self.tokenizer_.num_special_tokens_to_add()
+        if self.stride >= room:
+            raise ValueError(
+                f"stride {self.stride} leaves no room for new tokens: a window of "
+                f"{self.max_length} holds {room} besides the special ones"
+            )
         encoded = self.tokenizer_(
             texts,
             truncation=True,
@@ -200,4 +240,7 @@ class TransformerModel(StyleModel):
     def _best_device(torch: Any) -> str:
         if torch.cuda.is_available():
             return "cuda"
+        # Absent from the oldest PyTorch releases the extra accepts.
+        if hasattr(torch, "xpu") and torch.xpu.is_available():
+            return "xpu"
         return "mps" if torch.backends.mps.is_available() else "cpu"
