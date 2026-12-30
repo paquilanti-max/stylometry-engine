@@ -19,8 +19,8 @@ from stylometry.data.splitter import group_split
 from stylometry.evaluation.metrics import binary_scores
 from stylometry.tasks import AIDetector
 
-TRAINING_DOMAINS = ("finance", "medicine")
-OTHER_DOMAINS = ("open_qa", "wiki_csai")
+# open_qa is left out: only 10 of its human answers reach MIN_WORDS.
+DOMAINS = ("finance", "medicine", "wiki_csai")
 MIN_WORDS = 100
 QUESTIONS = 700  # Per domain.
 TARGET_FPR = 0.01
@@ -66,43 +66,52 @@ def score(detector: AIDetector, corpus: Corpus) -> dict[str, Any]:
 
 
 def main() -> None:
-    """Train on two domains, test on held-out questions and on two others."""
+    """Leave each domain out in turn; test on it and on held-out questions."""
     started = time.perf_counter()
-    everything = load_hc3((*TRAINING_DOMAINS, *OTHER_DOMAINS), DATA)
-    domains = {d: select(everything, d) for d in (*TRAINING_DOMAINS, *OTHER_DOMAINS)}
+    everything = load_hc3(DOMAINS, DATA)
+    selected = {domain: select(everything, domain) for domain in DOMAINS}
     rows = []
     for treatment in ("raw", "repaired and cut"):
         prepared = {
             name: corpus
             if treatment == "raw"
             else Corpus([repair_and_cut(t) for t in corpus.texts], corpus.authors, corpus.sources)
-            for name, corpus in domains.items()
+            for name, corpus in selected.items()
         }
-        parts = [prepared[d] for d in TRAINING_DOMAINS]
-        pooled = Corpus(
-            [t for p in parts for t in p.texts],
-            [a for p in parts for a in p.authors],
-            [s for p in parts for s in p.sources],
-        )
-        train, held_out = group_split(pooled, 0.3, SEED)
-        # Cutting may leave a few texts under 100 words once re-segmented.
-        detector = AIDetector(
-            FEATURE_SETS["standard"](),
-            target_fpr=TARGET_FPR,
-            min_words=MIN_WORDS // 2,
-            random_state=SEED,
-        )
-        labels = ["ai" if author == "chatgpt" else "human" for author in train.authors]
-        detector.fit(train.texts, labels, train.sources)
-        tests = {"held-out questions": held_out, **{d: prepared[d] for d in OTHER_DOMAINS}}
-        for name, corpus in tests.items():
-            row = {"texts": treatment, "train_texts": len(train), "test": name}
-            row |= score(detector, corpus)
-            rows.append(row)
-            print(row, flush=True)
+        for left_out in DOMAINS:
+            parts = [prepared[domain] for domain in DOMAINS if domain != left_out]
+            pooled = Corpus(
+                [t for p in parts for t in p.texts],
+                [a for p in parts for a in p.authors],
+                [s for p in parts for s in p.sources],
+            )
+            train, held_out = group_split(pooled, 0.3, SEED)
+            # Cut texts may segment into slightly fewer words than MIN_WORDS.
+            detector = AIDetector(
+                FEATURE_SETS["standard"](),
+                target_fpr=TARGET_FPR,
+                min_words=MIN_WORDS // 2,
+                random_state=SEED,
+            )
+            labels = ["ai" if author == "chatgpt" else "human" for author in train.authors]
+            detector.fit(train.texts, labels, train.sources)
+            for same_domains, corpus in ((True, held_out), (False, prepared[left_out])):
+                row = {
+                    "texts": treatment,
+                    "left_out": left_out,
+                    "same_domains": same_domains,
+                    "train_texts": len(train),
+                    **score(detector, corpus),
+                }
+                rows.append(row)
+                print(row, flush=True)
     payload = {
-        "corpus": {"name": "HC3 (English)", "generator": "ChatGPT", "min_words": MIN_WORDS},
-        "training_domains": list(TRAINING_DOMAINS),
+        "corpus": {
+            "name": "HC3 (English)",
+            "generator": "ChatGPT",
+            "domains": list(DOMAINS),
+            "min_words": MIN_WORDS,
+        },
         "target_false_positive_rate": TARGET_FPR,
         "rows": rows,
     }
