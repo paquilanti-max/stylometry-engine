@@ -113,14 +113,14 @@ def test_unsafe_archives_are_refused(tmp_path, name):
 
 def test_gutenberg_cleaning(serve, tmp_path):
     raw = (
-        b"Header\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\nPreface by a critic.\n\n"
-        b"It _began_ so\nand [Illustration: a [nested] note]ended.\n"
-        b"*** END OF THE PROJECT GUTENBERG EBOOK X ***\nlicence"
-    )
+        "Header\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\nPreface by a critic.\n\n"
+        "It _began_ so\nand [Illustration: a [nested] note]ended--“so.”\n"
+        "*** END OF THE PROJECT GUTENBERG EBOOK X ***\nlicence"
+    ).encode()
     serve(raw)
     book = GutenbergBook(1, "someone", "x", "It _began_", sha(raw))
     corpus = load_gutenberg([book], tmp_path / "data")
-    assert corpus.texts == ["It began so and ended."]
+    assert corpus.texts == ['It began so and ended—"so."']
     assert corpus.sources == ["someone/x"]
 
     changed = GutenbergBook(2, "someone", "y", "It _began_", "0" * 64)
@@ -163,7 +163,8 @@ def test_real_gutenberg(tmp_path):
     for text in corpus.texts:
         assert len(text) > 300_000
         assert "gutenberg" not in text.lower()
-        assert "_" not in text
+        assert not set("_“”‘’") & set(text)
+        assert "--" not in text
 
 
 @pytest.mark.network

@@ -6,6 +6,7 @@ package. Licences and citations are in ``docs/datasets.md``.
 
 import hashlib
 import json
+import re
 import shutil
 import time
 import urllib.error
@@ -44,6 +45,9 @@ HC3_SHA256: Mapping[str, str] = MappingProxyType(
 # www.gutenberg.org forbids automated access; this host is on its list of
 # public mirrors and is run by the Project Gutenberg foundation.
 GUTENBERG_URL = "https://gutenberg.pglaf.org/cache/epub/{number}/pg{number}.txt"
+
+
+_DASHES = re.compile(r"-{2,}")
 
 
 class ChecksumError(RuntimeError):
@@ -216,8 +220,11 @@ def load_gutenberg(
 ) -> Corpus:
     """Load whole novels, one text per book, without the boilerplate.
 
-    Lines are unwrapped, and the underscores and ``[Illustration]`` notes
-    added by the transcribers are removed: they identify the transcriber.
+    Volunteers transcribed each book with their own conventions (``--`` or
+    an em dash, curly or straight quotes, ``_italics_``, ``[Illustration]``
+    notes). Left in place, these identify the transcriber and pass for style,
+    so all books are brought to one convention: em dashes, straight quotes,
+    unwrapped lines, no markup. Chapter headings remain.
 
     Args:
         books: Which books to load.
@@ -226,7 +233,7 @@ def load_gutenberg(
             time, which changes their checksum. ``True`` accepts the current
             version, at the price of results that may differ slightly.
     """
-    clean = Preprocessor(unwrap_lines=True)
+    clean = Preprocessor(normalize_quotes=True, unwrap_lines=True)
     texts = []
     for book in books:
         file = download(
@@ -238,7 +245,8 @@ def load_gutenberg(
         start = body.find(book.opening)
         if start < 0:
             raise ValueError(f"opening words of {book.title} not found in {file}")
-        texts.append(clean(_strip_illustrations(body[start:]).replace("_", "")))
+        body = _strip_illustrations(body[start:]).replace("_", "")
+        texts.append(clean(_DASHES.sub("—", body)))
     return Corpus(
         texts,
         [book.author for book in books],
