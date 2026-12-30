@@ -66,3 +66,8 @@ def _ends_sentence(paragraph: str, start: int, match: re.Match[str]) -> bool:
     token = previous.group(1).lstrip("\"'“‘([")
     is_initial = len(token) == 1 and token.isupper() and token != "I"
     return not is_initial and token.lower() not in _ABBREVIATIONS
+
+
+def word_spans(text: str) -> list[tuple[int, int]]:
+    """Return the ``(start, end)`` offsets of the words of :func:`tokenize_words`."""
+    return [match.span() for match in _WORD.finditer(text)]
