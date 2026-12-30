@@ -9,6 +9,7 @@ once, runs with a fixed seed and writes `results/<name>.json`, with the versions
 | `gutenberg.py` | How much does splitting novels at random flatter a model? What does length change? | 9 novels, 3 authors |
 | `verification.py` | Same author or not, for authors never seen? | Reuters C50, disjoint authors |
 | `hc3_detection.py` | Does AI detection survive a change of domain? | HC3 |
+| `transformer_c50.py` | Does a fine-tuned DeBERTa do better? **Not run yet**, needs a GPU | Reuters C50, official split |
 | `ablation.py` | Which feature groups carry the signal? | Reuters C50 (training half), novels |
 
 ```

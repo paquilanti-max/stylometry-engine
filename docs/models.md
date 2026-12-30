@@ -92,8 +92,9 @@ default) on them, and average the window probabilities of each text.
 **Assumes** the `deep` extra, network access on first use, and in practice a GPU.
 
 **Limits.** It learns topics as readily as style: only trust it on texts whose topics differ from the training
-ones. **Training has never been run in this project yet**: the development machine has no PyTorch,
-and only the windowing and averaging are tested.
+ones. **Training has never been run in this project yet**: Smart App Control blocks PyTorch on the
+development machine. Windowing, averaging, device choice and saving are tested with stand-ins; the tests on a real
+small network are written but have not run.
 
 ## Tasks
 

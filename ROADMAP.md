@@ -36,12 +36,15 @@ A task is done when its acceptance criteria hold, the checks pass, its box is ti
 
 ## 2. Train the transformer (needs a GPU)
 
-The code exists and its windowing is tested, but **it has never been trained**.
+The code exists and its windowing is tested, but **it has never been trained**. Smart App Control
+blocks PyTorch on the Windows development machine: use another one, or a hosted GPU.
 
-- [ ] **2.1 First run.** `pip install -e ".[deep]"`, then fine-tune on 5 Reuters authors.
+- [ ] **2.1 First run.** `pip install -e ".[deep]"`, then `python benchmarks/transformer_c50.py --smoke`
+  and a run on 5 Reuters authors.
+  - The tests in `tests/test_models/test_transformer.py` that need PyTorch pass; they never ran.
   - Training loss falls and accuracy beats chance.
   - The journal gives the hardware and the duration.
-- [ ] **2.2 Reuters C50, official split.** Three seeds, in `benchmarks/reuters_transformer.py`.
+- [ ] **2.2 Reuters C50, official split.** Three seeds, with `benchmarks/transformer_c50.py`.
   - `docs/results.md` has its row, with the spread between seeds, time and memory.
 - [ ] **2.3 Does it learn topics?** Compare it with the SVM under task 3.1.
 - [ ] **2.4 Add it to the ensemble** only if 2.2 shows that it errs on different texts.
